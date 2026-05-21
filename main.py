@@ -21,3 +21,11 @@ def read_item(item_id: int, q: str = None):
         "query_param": q,
         "description": f"You requested item {item_id}"
     }
+
+@app.get("/about")
+def read_about():
+    return {
+        "title": "About this Lab",
+        "purpose": "Learning FastAPI and Git branching",
+        "status": "Feature branch successfully created and modified!"
+    }
