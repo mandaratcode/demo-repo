@@ -37,3 +37,11 @@ def read_contact():
         "github": "https://github.com/mandaratcode",
         "message": "Feel free to reach out with any questions!"
     }
+
+@app.get("/health")
+def health_check():
+    return {
+        "status": "healthy",
+        "version": "1.0.0",
+        "message": "The application is running normally."
+    }
