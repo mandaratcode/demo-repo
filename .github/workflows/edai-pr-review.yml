@@ -1,0 +1,21 @@
+name: EDAI AI PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  ai-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger EDAI PR Review
+        run: |
+          curl -X POST http://localhost:5000/api/webhook/github-action \
+            -H "Content-Type: application/json" \
+            -d '{
+              "apiKey": "${{ secrets.EDAI_API_KEY }}",
+              "prUrl": "${{ github.event.pull_request.html_url }}",
+              "prNumber": ${{ github.event.pull_request.number }},
+              "repoFullName": "${{ github.repository }}",
+              "headSha": "${{ github.event.pull_request.head.sha }}"
+            }'
