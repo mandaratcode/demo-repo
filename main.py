@@ -37,3 +37,11 @@ def read_contact():
         "github": "https://github.com/mandaratcode",
         "message": "Feel free to reach out with any questions!"
     }
+
+@app.get("/users/{username}")
+def read_user(username: str):
+    return {
+        "username": username,
+        "is_premium": False,
+        "greeting": f"Hello, {username}! Welcome back to the Learning Lab!"
+    }
