@@ -29,3 +29,11 @@ def read_about():
         "purpose": "Learning FastAPI and Git branching",
         "status": "Feature branch successfully created and modified!"
     }
+
+@app.get("/contact")
+def read_contact():
+    return {
+        "email": "support@example.com",
+        "github": "https://github.com/mandaratcode",
+        "message": "Feel free to reach out with any questions!"
+    }
